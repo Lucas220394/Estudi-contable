@@ -210,8 +210,8 @@ header{
   }
   .nav-links.open{display:flex;}
   .nav-links a{padding:.65rem 0; width:100%; border-bottom:1px solid var(--color-border);}
-  .nav-actions .btn-ghost{display:none;}
   .nav-toggle{display:inline-flex;}
+  .nav-actions{display:none;}
 }
 
 /* ============ Hero ============ */
@@ -244,7 +244,8 @@ header{
   max-width:46ch;
   margin-bottom:2rem;
 }
-.hero-cta{display:flex; flex-wrap:wrap; gap:.9rem; margin-bottom:2.75rem;}
+.hero-cta{display:flex; flex-wrap:wrap; gap:.9rem; margin-bottom:.85rem;}
+.hero-microcopy{font-size:.85rem; color:var(--color-text-muted); margin-bottom:2.25rem;}
 .hero-stats{
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
@@ -587,10 +588,27 @@ footer{background:var(--color-bg-alt); border-top:1px solid var(--color-border);
 }
 .social-row a:hover{border-color:var(--color-accent); color:var(--color-accent);}
 
+/* ============ Sticky mobile CTA ============ */
+.sticky-cta-mobile{display:none;}
+@media (max-width: 880px){
+  .sticky-cta-mobile{
+    display:flex;
+    position:fixed; left:0; right:0; bottom:0; z-index:60;
+    align-items:center; justify-content:space-between; gap:.75rem;
+    background:var(--color-surface);
+    border-top:1px solid var(--color-border);
+    box-shadow:0 -6px 20px -8px rgba(18,43,66,.25);
+    padding:.7rem .9rem calc(.7rem + env(safe-area-inset-bottom));
+  }
+  .sticky-cta-mobile span{font-size:.78rem; color:var(--color-text-muted); line-height:1.3;}
+  .sticky-cta-mobile .btn{flex:none; padding:.75rem 1.15rem; font-size:.88rem;}
+  body{padding-bottom:76px;}
+}
+
 /* ============ Responsive ============ */
 @media (max-width: 980px){
   .hero-grid{grid-template-columns:1fr;}
-  .hero-visual{max-width:360px; margin:0 auto; order:-1;}
+  .hero-visual{max-width:280px; margin:1.5rem auto 0;}
   .services-grid, .values-grid, .process-list, .plans-grid, .testi-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
   .about-grid, .contact-grid{grid-template-columns:1fr;}
   .footer-grid{grid-template-columns:1fr 1fr;}
@@ -627,15 +645,12 @@ footer{background:var(--color-bg-alt); border-top:1px solid var(--color-border);
 
     <div class="nav-links" id="navLinks">
       <a href="#servicios">Servicios</a>
-      <a href="#nosotros">Nosotros</a>
-      <a href="#proceso">Cómo trabajamos</a>
       <a href="#planes">Planes</a>
       <a href="#preguntas">Preguntas</a>
       <a href="#contacto">Contacto</a>
     </div>
 
     <div class="nav-actions">
-      <a href="#contacto" class="btn btn-ghost">Iniciar sesión</a>
       <a href="#contacto" class="btn btn-primary">Agendar consulta</a>
     </div>
   </nav>
@@ -647,13 +662,14 @@ footer{background:var(--color-bg-alt); border-top:1px solid var(--color-border);
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">Estudio contable en Uruguay</p>
-        <h1>Contabilidad con<br><em>visión de crecimiento.</em></h1>
-        <p class="lead">Llevamos las cuentas de tu empresa con precisión y cercanía —contabilidad, impuestos, sueldos y sociedades— para que vos te enfoques en hacerla crecer.</p>
+        <p class="eyebrow">Para pymes, comercios y profesionales de Uruguay</p>
+        <h1>Tu contabilidad al día,<br><em>sin sorpresas de DGI ni BPS.</em></h1>
+        <p class="lead">Si hoy te enterás de un vencimiento cuando ya es tarde, no sabés si tu contabilidad está al día o pagaste una multa evitable: nosotros llevamos tus cuentas, tus impuestos y tus sueldos, y te avisamos antes de que un plazo se te escape.</p>
         <div class="hero-cta">
-          <a href="#contacto" class="btn btn-primary">Agendar una consulta</a>
+          <a href="#contacto" class="btn btn-primary">Quiero mi consulta gratuita</a>
           <a href="#servicios" class="btn btn-ghost">Ver servicios</a>
         </div>
+        <p class="hero-microcopy">Primera consulta sin costo, sin compromiso · Respondemos en menos de 48 hs hábiles</p>
         <div class="hero-stats">
           <div class="stat"><b>18+</b><span>años de trayectoria</span></div>
           <div class="stat"><b>300+</b><span>empresas asesoradas</span></div>
@@ -674,6 +690,39 @@ footer{background:var(--color-bg-alt); border-top:1px solid var(--color-border);
           <circle cx="190" cy="140" r="5" fill="#9C7A40"/>
         </svg>
       </div>
+    </div>
+  </section>
+
+  <!-- ============ Problema ============ -->
+  <section class="section" style="padding-block:clamp(2.5rem,5vw,4rem) clamp(2.5rem,5vw,3.5rem);">
+    <div class="wrap">
+      <div class="section-head center">
+        <p class="eyebrow">¿Te reconocés en esto?</p>
+        <h2>Así es como la mayoría de las pymes uruguayas pierden plata sin darse cuenta.</h2>
+      </div>
+      <div class="services-grid">
+        <article class="service-card">
+          <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="7" x2="12" y2="13"/><line x1="12" y1="16.5" x2="12" y2="16.51"/></svg></div>
+          <h3>Te enterás tarde de un vencimiento</h3>
+          <p>El plazo de DGI o BPS pasa sin aviso y terminás pagando una multa que se podía evitar con una alerta a tiempo.</p>
+        </article>
+        <article class="service-card">
+          <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+          <h3>No sabés si tu contabilidad está al día</h3>
+          <p>Tu contador aparece una vez al año, cuando ya es tarde para corregir algo. Durante el resto del año, no tenés ni idea de cómo viene la empresa.</p>
+        </article>
+        <article class="service-card">
+          <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+          <h3>Pagás multas que eran evitables</h3>
+          <p>Presentaciones fuera de plazo, liquidaciones mal hechas o atrasos con el BPS: cada error de este tipo sale directamente de tu bolsillo.</p>
+        </article>
+        <article class="service-card">
+          <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 16 14"/></svg></div>
+          <h3>Escribís y esperás días por una respuesta</h3>
+          <p>Necesitás una respuesta simple y tu contador tarda una semana en contestar, cuando la decisión no podía esperar tanto.</p>
+        </article>
+      </div>
+      <p style="text-align:center; color:var(--color-text-muted); font-size:1.02rem; max-width:56ch; margin:2.25rem auto 0;">Nada de esto es inevitable. Así es como lo resolvemos:</p>
     </div>
   </section>
 
@@ -701,44 +750,77 @@ footer{background:var(--color-bg-alt); border-top:1px solid var(--color-border);
         <article class="service-card">
           <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v4h4"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg></div>
           <h3>Contabilidad y balances</h3>
-          <p>Registración contable mensual, estados financieros y balances presentados en tiempo y forma.</p>
+          <p>Tu contabilidad al día todos los meses, con balances presentados en tiempo y forma: dejás de correr el último día.</p>
         </article>
 
         <article class="service-card">
           <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="19" x2="19" y2="5"/><circle cx="7" cy="7" r="2.3"/><circle cx="17" cy="17" r="2.3"/></svg></div>
           <h3>Impuestos y DGI</h3>
-          <p>Liquidación de IVA, IRAE e IRPF y gestión integral de las obligaciones ante la DGI.</p>
+          <p>Liquidamos IVA, IRAE e IRPF y avisamos antes de cada vencimiento, para que nunca más pagues una multa evitable.</p>
         </article>
 
         <article class="service-card">
           <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
           <h3>Sueldos y BPS</h3>
-          <p>Liquidación de sueldos, aportes patronales y trámites ante el BPS, sin errores ni atrasos.</p>
+          <p>Tu equipo cobra en fecha y tus aportes patronales quedan al día, sin errores que después te reclame el BPS.</p>
         </article>
 
         <article class="service-card">
           <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><line x1="9" y1="21" x2="9" y2="13"/><line x1="15" y1="21" x2="15" y2="13"/></svg></div>
           <h3>Constitución de sociedades</h3>
-          <p>Formación de SRL y SAS, trámites societarios y regularización de empresas.</p>
+          <p>Arrancás tu SRL o SAS con los papeles en regla desde el día uno, sin trámites pendientes que te frenen después.</p>
         </article>
 
         <article class="service-card">
           <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.4 8.7 8 9 4.6-.3 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></div>
           <h3>Auditoría y control interno</h3>
-          <p>Revisión de procesos administrativos y contables para detectar riesgos a tiempo.</p>
+          <p>Detectamos errores y riesgos en tus procesos antes de que se conviertan en un problema caro de resolver.</p>
         </article>
 
         <article class="service-card">
           <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 6"/><polyline points="14 6 21 6 21 13"/></svg></div>
           <h3>Consultoría financiera</h3>
-          <p>Análisis de rentabilidad, flujo de caja y proyecciones para decisiones informadas.</p>
+          <p>Sabés con números reales si un gasto te conviene o no, en vez de decidir a ojo con la plata de tu empresa.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Testimonios ============ -->
+  <section class="section section-alt">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Testimonios</p>
+        <h2>Lo que dicen quienes ya trabajan con nosotros.</h2>
+      </div>
+      <div class="testi-grid">
+        <article class="testi-card">
+          <blockquote>“Desde que trabajamos con Andrés dejamos de preocuparnos por la DGI. Todo llega a tiempo y las explicaciones son claras.”</blockquote>
+          <div class="testi-who">
+            <div class="testi-avatar">LF</div>
+            <div><strong>Lucía Fernández</strong><span>Panadería La Espiga</span></div>
+          </div>
+        </article>
+        <article class="testi-card">
+          <blockquote>“Nos ayudó a formalizar la sociedad y ordenar la contabilidad desde cero. Un acompañamiento cercano, no solo un trámite.”</blockquote>
+          <div class="testi-who">
+            <div class="testi-avatar">MS</div>
+            <div><strong>Martín Silva</strong><span>Nortech Soluciones</span></div>
+          </div>
+        </article>
+        <article class="testi-card">
+          <blockquote>“El reporte mensual nos permite tomar decisiones con datos reales, no a ciegas. Marcó la diferencia en cómo manejamos el negocio.”</blockquote>
+          <div class="testi-who">
+            <div class="testi-avatar">VR</div>
+            <div><strong>Valentina Ríos</strong><span>Óptica Visión Clara</span></div>
+          </div>
         </article>
       </div>
     </div>
   </section>
 
   <!-- ============ Valores / stats ============ -->
-  <section class="section section-alt">
+  <section class="section">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Por qué elegirnos</p>
@@ -834,7 +916,7 @@ footer{background:var(--color-bg-alt); border-top:1px solid var(--color-border);
         <div class="plan-card">
           <p class="plan-name">Empresa</p>
           <p class="plan-desc">Para sociedades con estructura compleja o varios rubros.</p>
-          <p class="plan-price" style="font-size:1.4rem;">Cotización a medida</p>
+          <p class="plan-price" style="font-size:1.7rem;">Desde $14.900<span> UYU / mes</span></p>
           <ul class="plan-features">
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> Contabilidad multi-empresa</li>
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> Planificación fiscal</li>
@@ -845,39 +927,7 @@ footer{background:var(--color-bg-alt); border-top:1px solid var(--color-border);
           <a href="#contacto" class="btn btn-ghost btn-block">Solicitar cotización</a>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- ============ Testimonios ============ -->
-  <section class="section section-alt">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Testimonios</p>
-        <h2>Lo que dicen quienes ya trabajan con nosotros.</h2>
-      </div>
-      <div class="testi-grid">
-        <article class="testi-card">
-          <blockquote>“Desde que trabajamos con Andrés dejamos de preocuparnos por la DGI. Todo llega a tiempo y las explicaciones son claras.”</blockquote>
-          <div class="testi-who">
-            <div class="testi-avatar">LF</div>
-            <div><strong>Lucía Fernández</strong><span>Panadería La Espiga</span></div>
-          </div>
-        </article>
-        <article class="testi-card">
-          <blockquote>“Nos ayudó a formalizar la sociedad y ordenar la contabilidad desde cero. Un acompañamiento cercano, no solo un trámite.”</blockquote>
-          <div class="testi-who">
-            <div class="testi-avatar">MS</div>
-            <div><strong>Martín Silva</strong><span>Nortech Soluciones</span></div>
-          </div>
-        </article>
-        <article class="testi-card">
-          <blockquote>“El reporte mensual nos permite tomar decisiones con datos reales, no a ciegas. Marcó la diferencia en cómo manejamos el negocio.”</blockquote>
-          <div class="testi-who">
-            <div class="testi-avatar">VR</div>
-            <div><strong>Valentina Ríos</strong><span>Óptica Visión Clara</span></div>
-          </div>
-        </article>
-      </div>
+      <p style="text-align:center; color:var(--color-text-muted); font-size:.9rem; margin-top:1.75rem;">Sin letra chica ni permanencia mínima — cancelás cuando quieras.</p>
     </div>
   </section>
 
@@ -918,8 +968,8 @@ footer{background:var(--color-bg-alt); border-top:1px solid var(--color-border);
     <div class="wrap contact-grid">
       <form class="contact-form" id="contactForm">
         <p class="eyebrow" style="margin-bottom:.25rem;">Contacto</p>
-        <h2 style="font-size:1.6rem; margin-bottom:.25rem;">Agendemos una consulta</h2>
-        <p style="color:var(--color-text-muted); font-size:.92rem; margin-bottom:.5rem;">Contanos brevemente tu situación y te respondemos en menos de 48 horas hábiles.</p>
+        <h2 style="font-size:1.6rem; margin-bottom:.25rem;">Agendá tu consulta gratuita</h2>
+        <p style="color:var(--color-text-muted); font-size:.92rem; margin-bottom:.5rem;">Contanos brevemente tu situación y te respondemos en menos de 48 horas hábiles. Sin costo, sin compromiso.</p>
 
         <div class="form-row">
           <div class="field">
@@ -927,25 +977,19 @@ footer{background:var(--color-bg-alt); border-top:1px solid var(--color-border);
             <input id="nombre" name="nombre" type="text" placeholder="Tu nombre" required>
           </div>
           <div class="field">
-            <label for="empresa">Empresa (opcional)</label>
-            <input id="empresa" name="empresa" type="text" placeholder="Nombre de tu empresa">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="field">
             <label for="email">Email</label>
             <input id="email" name="email" type="email" placeholder="tu@email.com" required>
           </div>
-          <div class="field">
-            <label for="telefono">Teléfono</label>
-            <input id="telefono" name="telefono" type="tel" placeholder="+598 99 123 456">
-          </div>
+        </div>
+        <div class="field">
+          <label for="telefono">Teléfono (opcional)</label>
+          <input id="telefono" name="telefono" type="tel" placeholder="+598 99 123 456">
         </div>
         <div class="field">
           <label for="mensaje">Contanos tu situación</label>
           <textarea id="mensaje" name="mensaje" rows="4" placeholder="Rubro de tu empresa, si ya tenés contador, qué necesitás resolver…" required></textarea>
         </div>
-        <button type="submit" class="btn btn-primary btn-block">Enviar consulta</button>
+        <button type="submit" class="btn btn-primary btn-block">Enviar consulta gratuita</button>
         <p class="form-status" id="formStatus"></p>
         <p class="form-note">Formulario de demostración: los datos no se envían a ningún servidor.</p>
       </form>
@@ -976,8 +1020,11 @@ footer{background:var(--color-bg-alt); border-top:1px solid var(--color-border);
   <section class="section">
     <div class="wrap">
       <div class="cta-band">
-        <h2>¿Listo para dejar de preocuparte por los números?</h2>
-        <a href="#contacto" class="btn btn-primary">Agendar una consulta</a>
+        <div>
+          <h2>¿Listo para dejar de preocuparte por los números?</h2>
+          <p style="color:var(--color-bg); opacity:.7; font-size:.92rem; margin-top:.6rem;">Primera consulta sin costo. Te contamos qué necesitás y armamos un plan a medida — sin compromiso.</p>
+        </div>
+        <a href="#contacto" class="btn btn-primary">Agendar mi consulta gratis</a>
       </div>
     </div>
   </section>
@@ -1035,6 +1082,11 @@ footer{background:var(--color-bg-alt); border-top:1px solid var(--color-border);
     </div>
   </div>
 </footer>
+
+<div class="sticky-cta-mobile">
+  <span>Primera consulta<br>sin costo</span>
+  <a href="#contacto" class="btn btn-primary">Agendar consulta</a>
+</div>
 
 <script>
   var navToggle = document.getElementById('navToggle');
